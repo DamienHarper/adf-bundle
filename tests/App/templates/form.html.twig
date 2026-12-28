@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Form</title>
+    <link rel="stylesheet" href="{{ asset('bundles/dhadf/adf.css') }}">
+    {{ importmap('app') }}
+</head>
+<body>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button>Save</button>
+    {{ form_end(form) }}
+    {% if data %}<pre id="saved">{{ data.toJson() }}</pre>{% endif %}
+</body>
+</html>

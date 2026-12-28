@@ -1,0 +1,12 @@
+{%- set html = this.html -%}
+<div{{ attributes.defaults({class: 'adf-editor'}) }}>
+    {#- the browser keeps its field: a new rendering does not have it -#}
+    <div class="adf-editor-field" id="{{ attributes.render('id') }}_field" data-live-ignore>{{ field|raw }}</div>
+    <div class="adf-editor-preview" id="{{ attributes.render('id') }}_preview" role="region" aria-label="{{ 'Preview'|trans({}, 'dh_adf') }}">
+        {%- if this.error -%}
+            <p class="adf-editor-error" role="status">{{ 'This value is not a valid ADF document.'|trans({}, 'validators') }} <small>{{ this.error }}</small></p>
+        {%- else -%}
+            {{- html|raw -}}
+        {%- endif -%}
+    </div>
+</div>

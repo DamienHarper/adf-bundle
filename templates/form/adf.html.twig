@@ -1,0 +1,9 @@
+{%- block adf_widget -%}
+    {%- if adf_preview -%}
+        {#- form_widget() renders here the parent block, textarea_widget, with the theme of the application -#}
+        {%- set field = form_widget(form, {attr: attr|merge({'data-model': 'debounce(300)|source'})}) -%}
+        {{- component('DhAdf:Preview', {source: value ?? '', format: adf_format, field: field, id: id ~ '_adf'}) -}}
+    {%- else -%}
+        {{- form_widget(form) -}}
+    {%- endif -%}
+{%- endblock adf_widget -%}

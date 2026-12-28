@@ -1,0 +1,259 @@
+/*
+ * Styles of the HTML of adf-tools and of the live preview of the forms.
+ *
+ * Everything is under .adf-container or on a class starting with "adf-", with a specificity as low as possible: a rule of
+ * the application wins. The colors are variables, and follow the "color-scheme" of the page (light or dark).
+ */
+:where(.adf-container, .adf-editor) {
+    --adf-text: light-dark(#292a2e, #cecfd2);
+    --adf-text-subtle: light-dark(#505258, #a9abaf);
+    --adf-link: light-dark(#1868db, #669df1);
+    --adf-border: light-dark(#dddee1, #3d3f43);
+    --adf-surface: light-dark(#f0f1f2, #2b2c2f);
+    --adf-info: light-dark(#e9f2fe, #1c2b42);
+    --adf-note: light-dark(#f8eefe, #35243f);
+    --adf-success: light-dark(#efffd6, #28311b);
+    --adf-warning: light-dark(#fef7c8, #332e1b);
+    --adf-error: light-dark(#ffeceb, #42221f);
+    --adf-radius: 4px;
+}
+
+/* Text: an application often resets these elements, as Tailwind CSS does */
+:where(.adf-container) {
+    color: var(--adf-text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+:where(.adf-container) :where(p, ul, ol, pre, blockquote, table, .adf-panel, .adf-expand, .adf-layout, .adf-decision-list, .adf-mediasingle, .adf-mediagroup) {
+    margin-block: 0.75em;
+}
+
+:where(.adf-container) :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    line-height: 1.25;
+    margin-block: 1.4em 0.5em;
+}
+
+:where(.adf-container) :where(h1) { font-size: 1.7em; }
+:where(.adf-container) :where(h2) { font-size: 1.45em; }
+:where(.adf-container) :where(h3) { font-size: 1.2em; }
+:where(.adf-container) :where(h4) { font-size: 1em; }
+:where(.adf-container) :where(h5) { font-size: 0.9em; }
+:where(.adf-container) :where(h6) { color: var(--adf-text-subtle); font-size: 0.85em; }
+
+:where(.adf-container) :where(a) {
+    color: var(--adf-link);
+    text-decoration: underline;
+}
+
+:where(.adf-container) :where(ul, ol) { padding-inline-start: 1.6em; }
+:where(.adf-container) :where(ul) { list-style: disc; }
+:where(.adf-container) :where(ul ul) { list-style: circle; }
+:where(.adf-container) :where(ol) { list-style: decimal; }
+:where(.adf-container) :where(li + li) { margin-block-start: 0.25em; }
+
+:where(.adf-container) :where(blockquote) {
+    border-inline-start: 2px solid var(--adf-border);
+    padding-inline-start: 1em;
+}
+
+:where(.adf-container) :where(hr) {
+    border: 0;
+    border-block-start: 1px solid var(--adf-border);
+    margin-block: 1.5em;
+}
+
+:where(.adf-container) :where(code) {
+    background: var(--adf-surface);
+    border-radius: var(--adf-radius);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+}
+
+:where(.adf-container) :where(pre) {
+    background: var(--adf-surface);
+    border-radius: var(--adf-radius);
+    overflow-x: auto;
+    padding: 0.75em 1em;
+}
+
+:where(.adf-container) :where(pre code) {
+    background: none;
+    overflow-wrap: normal;
+    padding: 0;
+}
+
+:where(.adf-container) :where(img) {
+    height: auto;
+    max-width: 100%;
+}
+
+/* Tables */
+:where(.adf-table) {
+    border-collapse: collapse;
+    max-width: 100%;
+}
+
+:where(.adf-table) :where(th, td) {
+    border: 1px solid var(--adf-border);
+    padding: 0.5em 0.65em;
+    text-align: start;
+    vertical-align: top;
+}
+
+:where(.adf-table) :where(th) {
+    background: var(--adf-surface);
+    font-weight: 600;
+}
+
+:where(.adf-table-number) {
+    color: var(--adf-text-subtle);
+    text-align: center;
+    width: 2.5em;
+}
+
+/* Panels */
+:where(.adf-panel) {
+    background: var(--adf-surface);
+    border-radius: var(--adf-radius);
+    display: flex;
+    gap: 0.65em;
+    padding: 0.65em 1em;
+}
+
+:where(.adf-panel-info) { background: var(--adf-info); }
+:where(.adf-panel-note) { background: var(--adf-note); }
+:where(.adf-panel-tip, .adf-panel-success) { background: var(--adf-success); }
+:where(.adf-panel-warning) { background: var(--adf-warning); }
+:where(.adf-panel-error) { background: var(--adf-error); }
+
+:where(.adf-panel-content) {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Expands and layouts */
+:where(.adf-expand) {
+    border: 1px solid var(--adf-border);
+    border-radius: var(--adf-radius);
+    padding: 0.5em 0.75em;
+}
+
+:where(.adf-expand-title) {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+:where(.adf-expand-body) { margin-block-start: 0.5em; }
+
+:where(.adf-layout) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+:where(.adf-layout-column) {
+    flex: 1 1 12em;
+    min-width: 0;
+}
+
+/* Tasks and decisions */
+:where(.adf-container) :where(.adf-task-list) {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+:where(.adf-container) :where(.adf-task-list .adf-task-list) { padding-inline-start: 1.6em; }
+:where(.adf-task-checkbox) { margin-inline-end: 0.5em; }
+
+:where(.adf-container) :where(.adf-decision-list) {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+:where(.adf-decision) {
+    background: var(--adf-surface);
+    border-radius: var(--adf-radius);
+    padding: 0.5em 0.75em;
+}
+
+/* Inline nodes */
+:where(.adf-mention, .adf-date, .adf-extension) {
+    background: var(--adf-surface);
+    border-radius: 1em;
+    padding: 0.1em 0.4em;
+}
+
+:where(.adf-date, .adf-extension) { border-radius: var(--adf-radius); }
+:where(.adf-placeholder) { color: var(--adf-text-subtle); }
+
+:where(.adf-status) {
+    background: var(--adf-surface);
+    border-radius: var(--adf-radius);
+    font-size: 0.75em;
+    font-weight: 700;
+    padding: 0.15em 0.4em;
+    text-transform: uppercase;
+}
+
+:where(.adf-status-blue) { background: light-dark(#cfe1fd, #123263); }
+:where(.adf-status-green) { background: light-dark(#d3f1a7, #37471f); }
+:where(.adf-status-yellow) { background: light-dark(#f5e989, #533f04); }
+:where(.adf-status-red) { background: light-dark(#ffd5d2, #5d1f1a); }
+:where(.adf-status-purple) { background: light-dark(#eed7fc, #48245d); }
+
+/* Cards and media */
+:where(.adf-block-card, .adf-embed-card) {
+    border: 1px solid var(--adf-border);
+    border-radius: var(--adf-radius);
+    display: block;
+    margin-block: 0.75em;
+    padding: 0.65em 1em;
+}
+
+:where(.adf-mediasingle-center, .adf-mediasingle-wide, .adf-mediasingle-full-width) { text-align: center; }
+:where(.adf-mediasingle-align-end) { text-align: end; }
+
+:where(.adf-mediagroup) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+/* No margin around the content of a block: after the rules above, which have the same specificity */
+:where(.adf-container, .adf-panel-content, .adf-expand-body, .adf-layout-column, blockquote, li, td, th) > :where(:first-child) {
+    margin-block-start: 0;
+}
+
+:where(.adf-container, .adf-panel-content, .adf-expand-body, .adf-layout-column, blockquote, li, td, th) > :where(:last-child) {
+    margin-block-end: 0;
+}
+
+/* Live preview of a form: the field and its preview, side by side when there is room */
+:where(.adf-editor) {
+    display: grid;
+    gap: 1em;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr));
+}
+
+:where(.adf-editor-field) :where(textarea) {
+    box-sizing: border-box;
+    field-sizing: content;
+    height: 100%;
+    min-height: 12em;
+    width: 100%;
+}
+
+:where(.adf-editor-preview) {
+    border: 1px solid var(--adf-border);
+    border-radius: var(--adf-radius);
+    min-width: 0;
+    overflow: auto;
+    padding: 0.75em 1em;
+}
+
+:where(.adf-editor[busy], .adf-editor[aria-busy="true"]) :where(.adf-editor-preview) { opacity: 0.6; }
+:where(.adf-editor-error) { color: light-dark(#ae2e24, #fd9891); margin: 0; }
+:where(.adf-editor-error) :where(small) { color: var(--adf-text-subtle); display: block; }
