@@ -42,6 +42,9 @@ final class AdfTypeTest extends KernelTestCase
 
         yield 'line break in Markdown' => ['markdown', "one\r\ntwo", new Document()->paragraph()->text('one')->break()->text('two')->end()];
 
+        // what the field writes for a panel is read back, although the line breaks are kept
+        yield 'alert in Markdown' => ['markdown', "> [!WARNING]\n> careful", new Document()->panel('warning')->paragraph()->text('careful')->end()->end()];
+
         yield 'empty Markdown' => ['markdown', " \r\n", null];
 
         yield 'JSON' => ['json', $document->toJson(), $document];
