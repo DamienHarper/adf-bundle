@@ -19,7 +19,7 @@ final readonly class Controller
     public function __construct(private FormFactoryInterface $forms, private Environment $twig) {}
 
     #[Route('/form')]
-    public function form(Request $request, #[MapQueryParameter] SourceFormat $format = SourceFormat::Markdown, #[MapQueryParameter] bool $empty = false): Response
+    public function form(Request $request, #[MapQueryParameter] SourceFormat $format = SourceFormat::Markdown, #[MapQueryParameter] bool $empty = false, #[MapQueryParameter] bool $bootstrap = false): Response
     {
         $document = new Document()
             ->heading(2)->text('Release notes')->end()
@@ -34,6 +34,7 @@ final readonly class Controller
 
         return new Response($this->twig->render('form.html.twig', [
             'form' => $form->createView(),
+            'theme' => $bootstrap ? ['bootstrap_5_layout.html.twig'] : [],
             'data' => $form->isSubmitted() && $form->isValid() ? $form->get('description')->getData() : null,
         ]), $form->isSubmitted() && !$form->isValid() ? 422 : 200);
     }

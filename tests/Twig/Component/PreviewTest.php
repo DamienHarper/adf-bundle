@@ -31,6 +31,14 @@ final class PreviewTest extends WebTestCase
         $this->assertSame('Release notes', $editor->filter('.adf-editor-preview .adf-container h2')->text());
     }
 
+    public function testFieldHasTheThemeOfTheApplication(): void
+    {
+        $crawler = self::createClient()->request('GET', '/form?bootstrap=1');
+
+        $this->assertCount(1, $crawler->filter('.adf-editor textarea.form-control[data-model]'));
+        $this->assertCount(1, $crawler->filter('.adf-editor-preview .adf-container'));
+    }
+
     public function testPreviewAppliesTheRenderersOfTheApplication(): void
     {
         $crawler = self::createClient()->request('GET', '/form?format=json');

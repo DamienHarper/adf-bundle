@@ -7,6 +7,7 @@
     {{ importmap('app') }}
 </head>
 <body>
+    {%- form_theme form with theme -%}
     {{ form_start(form) }}
         {{ form_widget(form) }}
         <button>Save</button>
