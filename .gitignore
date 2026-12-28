@@ -1,0 +1,17 @@
+.idea/
+vendor/
+tests/coverage/
+tests/App/var/
+.DS_Store
+.php_cs.cache
+.php-cs-fixer.cache
+.phpunit.result.cache
+.phpunit.cache/
+composer.lock
+symfony.lock
+
+# Local Claude Code customizations (machine-specific)
+.claude/agents/
+.claude/hooks/
+.claude/worktrees/
+tests/App/config/
